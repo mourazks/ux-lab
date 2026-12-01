@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="UX Lab: aprenda UX/UI, heurísticas de Nielsen e acessibilidade.">
+  <title>Início | UX Lab</title>
+  <script>
+    /* Aplica o tema salvo antes de desenhar a pagina (evita piscar) */
+    try {
+      var t = localStorage.getItem("tema");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+      if (localStorage.getItem("contraste") === "high") document.documentElement.setAttribute("data-contrast", "high");
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="UX Lab, página inicial">UX<span>Lab</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+      <nav class="nav" id="menu-principal" aria-label="Menu principal">
+        <ul>
+          <li><a href="index.html" aria-current="page">Início</a></li>
+          <li><a href="heuristicas.html">Heurísticas</a></li>
+          <li><a href="pesquisa.html">Pesquisa</a></li>
+          <li><a href="contato.html">Contato</a></li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">GUIA INTERATIVO · WCAG 2.2 AA</span>
+          <h1>Interfaces melhores começam com boas perguntas.</h1>
+          <p>Um caderno de estudo sobre experiência, usabilidade e acessibilidade na web. Explore princípios, compare decisões e teste contraste em tempo real.</p>
+          <div class="hero-actions">
+            <a class="btn" href="heuristicas.html">Ver as 10 heurísticas</a>
+            <a class="btn btn-outline" href="pesquisa.html">Explorar a pesquisa</a>
+          </div>
+        </div>
+        <img class="hero-img" src="img/hero.svg" width="720" height="560" alt="Blueprint de interface com grade modular, escala tipográfica, componentes e indicador de contraste WCAG AAA">
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">O que você encontra aqui</h2>
+        <p class="section-sub">Quatro áreas para estudar e praticar.</p>
+        <div class="cards">
+          <article class="card">
+            <span class="card-index">01</span><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <h3>Heurísticas de Nielsen</h3>
+            <p>As 10 regras de usabilidade com resumo e exemplo aplicado neste próprio site.</p>
+            <p><a href="heuristicas.html">Abrir heurísticas</a></p>
+          </article>
+          <article class="card">
+            <span class="card-index">02</span><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div>
+            <h3>Abas de pesquisa</h3>
+            <p>UX, UI, WCAG e psicologia das cores, mais um glossário com busca instantânea.</p>
+            <p><a href="pesquisa.html">Abrir pesquisa</a></p>
+          </article>
+          <article class="card">
+            <span class="card-index">03</span><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5 10h14M12 10v4m0 0-3 5m3-5 3 5"/></svg></div>
+            <h3>Acessibilidade</h3>
+            <p>Use o botão no canto da tela: modo escuro, alto contraste, fonte maior e menos movimento.</p>
+            <p><a href="pesquisa.html#wcag">Ver o que é WCAG</a></p>
+          </article>
+          <article class="card">
+            <span class="card-index">04</span><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+            <h3>Contato e login</h3>
+            <p>Formulários com validação e mensagens de erro claras, seguindo as heurísticas.</p>
+            <p><a href="contato.html">Abrir contato</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Galeria</h2>
+        <p class="section-sub">Use as setas, os pontos ou o teclado. O botão de pausa para a troca automática.</p>
+        <div class="carousel" id="carrossel" role="region" aria-roledescription="carrossel" aria-label="Galeria de imagens sobre UX e acessibilidade" tabindex="0">
+          <div class="carousel-topline"><span class="eyebrow">CADERNO VISUAL</span><span class="slide-count" id="slide-count" aria-live="polite">01 / 04</span></div>
+          <div class="carousel-track"></div>
+          <button class="carousel-btn prev" type="button" aria-label="Slide anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button class="carousel-btn next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+          <div class="carousel-controls">
+            <div id="carrossel-pontos" style="display:flex;gap:.6rem"></div>
+            <button class="carousel-pause" id="carrossel-pausa" type="button">Pausar reprodução automática</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">UX ou UI? Cartões explicativos</h2>
+        <div class="cards">
+          <article class="card">
+            <span class="tag">UX</span>
+            <h3>Experiência do usuário</h3>
+            <p>Como a pessoa se sente e se consegue concluir o que veio fazer. Exemplo: achar a pesquisa em dois cliques.</p>
+          </article>
+          <article class="card">
+            <span class="tag">UI</span>
+            <h3>Interface do usuário</h3>
+            <p>O que a pessoa vê e toca: cores, botões, tipografia e layout. Exemplo: botão azul com texto branco legível.</p>
+          </article>
+          <article class="card">
+            <span class="tag">SÍNTESE</span>
+            <h3>Uma boa interface</h3>
+            <p>É bonita (UI) e funciona bem (UX). Uma sem a outra deixa o produto incompleto.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section practice-section" aria-labelledby="titulo-antes-depois">
+      <div class="container">
+        <span class="eyebrow">ESTÚDIO DE INTERAÇÃO · 01</span>
+        <h2 class="section-title" id="titulo-antes-depois">Na prática: interface problemática vs. corrigida</h2>
+        <p class="section-sub">Compare escolhas concretas de interface e veja como pequenos ajustes mudam clareza, feedback e acessibilidade.</p>
+        <div class="before-after-controls" role="group" aria-label="Escolher versão da demonstração">
+          <button type="button" class="demo-toggle" data-demo-mode="problematic" aria-pressed="true">Versão com falhas de UX/UI</button>
+          <button type="button" class="demo-toggle" data-demo-mode="corrected" aria-pressed="false">Versão corrigida (WCAG AA)</button>
+        </div>
+        <p class="demo-disclaimer">A primeira versão reproduz problemas de propósito para fins de comparação. Os controles dessa amostra não fazem parte de um fluxo real.</p>
+        <div class="before-after-layout">
+          <div id="demo-stage" aria-live="polite"></div>
+          <aside class="demo-audit" aria-labelledby="demo-audit-title">
+            <span class="eyebrow" id="demo-audit-kicker">REVISÃO DA INTERFACE</span>
+            <h3 id="demo-audit-title">Problemas identificados</h3>
+            <ul id="demo-audit-list"></ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <section>
+          <h2>UX Lab</h2>
+          <p>Site educativo sobre UX/UI, heurísticas de Nielsen e acessibilidade (WCAG), criado para a disciplina de Desenvolvimento de Interfaces.</p>
+        </section>
+        <section>
+          <h2>Navegação</h2>
+          <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="heuristicas.html">Heurísticas</a></li>
+            <li><a href="pesquisa.html">Pesquisa</a></li>
+            <li><a href="contato.html">Contato</a></li>
+            <li><a href="login.html">Login</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Links</h2>
+          <ul>
+            <li><a href="https://github.com/mourazks" target="_blank" rel="noopener">GitHub @mourazks</a></li>
+            <li><a href="https://mourazks.github.io/portfolioHUB" target="_blank" rel="noopener">Portfólio de Arthur Moura Campos</a></li>
+            <li><a href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener">WCAG (W3C)</a></li>
+            <li><a href="https://www.nngroup.com/articles/ten-usability-heuristics/" target="_blank" rel="noopener">Heurísticas de Nielsen</a></li>
+          </ul>
+        </section>
+      </div>
+      <p class="footer-bottom">© <span id="ano">2026</span> UX Lab · Arthur Moura Campos · RA 22602304 · UniCEUB</p>
+    </div>
+  </footer>
+
+  <script src="js/dados.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

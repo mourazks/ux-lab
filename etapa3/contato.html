@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formulário de contato do UX Lab.">
+  <title>Contato | UX Lab</title>
+  <script>
+    /* Aplica o tema salvo antes de desenhar a pagina (evita piscar) */
+    try {
+      var t = localStorage.getItem("tema");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+      if (localStorage.getItem("contraste") === "high") document.documentElement.setAttribute("data-contrast", "high");
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="UX Lab, página inicial">UX<span>Lab</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+      <nav class="nav" id="menu-principal" aria-label="Menu principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="heuristicas.html">Heurísticas</a></li>
+          <li><a href="pesquisa.html">Pesquisa</a></li>
+          <li><a href="contato.html" aria-current="page">Contato</a></li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="section">
+      <div class="container two-cols">
+        <div>
+          <h1 class="section-title">Fale com a gente</h1>
+          <p class="section-sub">Campos com * são obrigatórios. Demonstração acadêmica: o formulário valida os dados no navegador e não envia conteúdo a um servidor.</p>
+          <form class="form-card" id="form-contato" novalidate>
+            <div class="field">
+              <label for="nome">Nome *</label>
+              <input type="text" id="nome" name="nome" autocomplete="name" aria-describedby="erro-nome">
+              <p class="error" id="erro-nome" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="email">E-mail *</label>
+              <input type="email" id="email" name="email" autocomplete="email" aria-describedby="dica-email erro-email">
+              <p class="hint" id="dica-email">Exemplo: nome@exemplo.com</p>
+              <p class="error" id="erro-email" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="assunto">Assunto *</label>
+              <select id="assunto" name="assunto" aria-describedby="erro-assunto">
+                <option value="">Selecione...</option>
+                <option>Dúvida sobre o conteúdo</option>
+                <option>Sugestão de melhoria</option>
+                <option>Problema de acessibilidade</option>
+                <option>Outro</option>
+              </select>
+              <p class="error" id="erro-assunto" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="mensagem">Mensagem *</label>
+              <textarea id="mensagem" name="mensagem" aria-describedby="contagem erro-mensagem"></textarea>
+              <p class="hint" id="contagem" aria-live="polite">0 caracteres</p>
+              <p class="error" id="erro-mensagem" role="alert"></p>
+            </div>
+            <button class="btn" type="submit">Enviar mensagem</button>
+            <p class="form-msg" id="msg-contato" role="status" hidden></p>
+          </form>
+        </div>
+        <aside>
+          <h2>Outras formas de contato</h2>
+          <div class="cards contact-links">
+            <article class="card"><h3>GitHub</h3><p><a href="https://github.com/mourazks" target="_blank" rel="noopener">github.com/mourazks</a></p></article>
+            <article class="card"><h3>Portfólio</h3><p><a href="https://mourazks.github.io/portfolioHUB/" target="_blank" rel="noopener">mourazks.github.io/portfolioHUB</a></p></article>
+            <article class="card"><h3>Instituição</h3><p>UniCEUB, Brasília - DF. Curso de Ciência da Computação.</p></article>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <section>
+          <h2>UX Lab</h2>
+          <p>Site educativo sobre UX/UI, heurísticas de Nielsen e acessibilidade (WCAG), criado para a disciplina de Desenvolvimento de Interfaces.</p>
+        </section>
+        <section>
+          <h2>Navegação</h2>
+          <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="heuristicas.html">Heurísticas</a></li>
+            <li><a href="pesquisa.html">Pesquisa</a></li>
+            <li><a href="contato.html">Contato</a></li>
+            <li><a href="login.html">Login</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Links</h2>
+          <ul>
+            <li><a href="https://github.com/mourazks" target="_blank" rel="noopener">GitHub @mourazks</a></li>
+            <li><a href="https://mourazks.github.io/portfolioHUB" target="_blank" rel="noopener">Portfólio de Arthur Moura Campos</a></li>
+            <li><a href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener">WCAG (W3C)</a></li>
+            <li><a href="https://www.nngroup.com/articles/ten-usability-heuristics/" target="_blank" rel="noopener">Heurísticas de Nielsen</a></li>
+          </ul>
+        </section>
+      </div>
+      <p class="footer-bottom">© <span id="ano">2026</span> UX Lab · Arthur Moura Campos · RA 22602304 · UniCEUB</p>
+    </div>
+  </footer>
+
+  <script src="js/dados.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

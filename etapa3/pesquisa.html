@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conteúdos e atividades sobre UX, UI, WCAG, cores, glossário e heurísticas.">
+  <title>Pesquisa | UX Lab</title>
+  <script>
+    /* Aplica o tema salvo antes de desenhar a pagina (evita piscar) */
+    try {
+      var t = localStorage.getItem("tema");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+      if (localStorage.getItem("contraste") === "high") document.documentElement.setAttribute("data-contrast", "high");
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="UX Lab, página inicial">UX<span>Lab</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+      <nav class="nav" id="menu-principal" aria-label="Menu principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="heuristicas.html">Heurísticas</a></li>
+          <li><a href="pesquisa.html" aria-current="page">Pesquisa</a></li>
+          <li><a href="contato.html">Contato</a></li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="section research-section">
+      <div class="container">
+        <h1 class="section-title">Pesquisa</h1>
+        <p class="section-sub">Escolha uma aba. Use as setas do teclado para trocar de aba.</p>
+
+        <div class="tabs">
+          <div class="tabs-list" role="tablist" aria-label="Tópicos de pesquisa">
+            <button class="tab-btn" role="tab" id="aba-ux" aria-controls="painel-ux" aria-selected="true">UX</button>
+            <button class="tab-btn" role="tab" id="aba-ui" aria-controls="painel-ui" aria-selected="false" tabindex="-1">UI</button>
+            <button class="tab-btn" role="tab" id="aba-wcag" aria-controls="painel-wcag" aria-selected="false" tabindex="-1">WCAG</button>
+            <button class="tab-btn" role="tab" id="aba-cores" aria-controls="painel-cores" aria-selected="false" tabindex="-1">Cores</button>
+            <button class="tab-btn" role="tab" id="aba-glossario" aria-controls="painel-glossario" aria-selected="false" tabindex="-1">Glossário</button>
+            <button class="tab-btn" role="tab" id="aba-quiz" aria-controls="painel-quiz" aria-selected="false" tabindex="-1">Quiz</button>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="painel-ux" aria-labelledby="aba-ux" tabindex="0">
+            <h2>UX: experiência do usuário</h2>
+            <p>UX engloba tudo o que a pessoa percebe e sente ao usar um produto: facilidade, rapidez, confiança e satisfação. O termo foi popularizado por Don Norman nos anos 1990.</p>
+            <ul>
+              <li><strong>Utilidade:</strong> o produto resolve um problema real?</li>
+              <li><strong>Usabilidade:</strong> é fácil de aprender e de usar?</li>
+              <li><strong>Desejabilidade:</strong> a experiência agrada e gera confiança?</li>
+            </ul>
+            <p>Ferramentas comuns: pesquisa com usuários, personas, jornadas, wireframes e testes de usabilidade.</p>
+            <h3>Processo de UX em cinco etapas</h3>
+            <p>O processo é iterativo: aprendizados de teste podem levar a uma nova descoberta ou definição.</p>
+            <div class="process-steps">
+              <details class="process-step"><summary><span class="step-number">01</span><span>Descoberta</span></summary><div><p><strong>Objetivo:</strong> compreender pessoas, contexto, necessidades e restrições antes de escolher a solução.</p><p><strong>Entregas reais:</strong> plano de pesquisa, entrevistas, observações, síntese de achados e mapa de jornada atual.</p><p><strong>Erro comum:</strong> entrevistar para confirmar uma solução já decidida, em vez de explorar comportamentos e necessidades.</p></div></details>
+              <details class="process-step"><summary><span class="step-number">02</span><span>Definição</span></summary><div><p><strong>Objetivo:</strong> transformar evidências em um problema delimitado e critérios de sucesso compartilhados.</p><p><strong>Entregas reais:</strong> declaração de problema, necessidades priorizadas, princípios de design e hipóteses verificáveis.</p><p><strong>Erro comum:</strong> confundir a primeira solicitação ou funcionalidade pedida com a necessidade de fundo.</p></div></details>
+              <details class="process-step"><summary><span class="step-number">03</span><span>Ideação</span></summary><div><p><strong>Objetivo:</strong> explorar alternativas de solução sem se prender à primeira ideia.</p><p><strong>Entregas reais:</strong> esboços, fluxos alternativos, critérios de seleção e decisões registradas.</p><p><strong>Erro comum:</strong> escolher a proposta mais familiar sem comparar valor para a pessoa, viabilidade e riscos.</p></div></details>
+              <details class="process-step"><summary><span class="step-number">04</span><span>Prototipagem</span></summary><div><p><strong>Objetivo:</strong> tornar hipóteses visíveis e testáveis no nível de detalhe necessário.</p><p><strong>Entregas reais:</strong> wireframes, protótipo navegável, conteúdo de interface e especificação de estados.</p><p><strong>Erro comum:</strong> polir telas antes de validar o fluxo, ou esconder estados vazios, de erro e de carregamento.</p></div></details>
+              <details class="process-step"><summary><span class="step-number">05</span><span>Teste</span></summary><div><p><strong>Objetivo:</strong> observar se a solução ajuda as pessoas a concluir tarefas e rever as hipóteses.</p><p><strong>Entregas reais:</strong> roteiro, sessões observadas, registro de bloqueios, priorização de achados e plano de iteração.</p><p><strong>Erro comum:</strong> perguntar se a pessoa gostou e tratar opinião geral como evidência de sucesso da tarefa.</p></div></details>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="painel-ui" aria-labelledby="aba-ui" tabindex="0" hidden>
+            <h2>UI: interface do usuário</h2>
+            <p>UI é a camada visual e interativa: layout, cores, tipografia, ícones, botões e estados (normal, foco, erro). Uma boa UI guia o olhar e deixa as ações óbvias.</p>
+            <ul>
+              <li><strong>Hierarquia visual:</strong> o mais importante aparece em destaque.</li>
+              <li><strong>Consistência:</strong> elementos iguais se comportam igual.</li>
+              <li><strong>Feedback:</strong> toda ação recebe uma resposta visível.</li>
+            </ul>
+            <h3>Hierarquia tipográfica</h3>
+            <div class="ui-type-specimen" aria-label="Exemplo visual de hierarquia tipográfica">
+              <span class="eyebrow">EXEMPLO · CONTEÚDO EDITORIAL</span>
+              <h4>Um título que orienta a leitura</h4>
+              <p class="ui-standfirst">Subtítulo que apresenta a ideia principal antes do texto corrido.</p>
+              <p class="ui-body-sample">O corpo mantém tamanho confortável e comprimento de linha moderado. Contraste e espaçamento apoiam uma leitura contínua.</p>
+              <span class="ui-meta-sample">METADADOS · 4 MIN DE LEITURA</span>
+            </div>
+            <h3>Estados de botão</h3>
+            <div class="ui-button-states" aria-label="Exemplos dos estados de um botão">
+              <div><button type="button" class="ui-state-button">Ação principal</button><span>Padrão</span></div>
+              <div><button type="button" class="ui-state-button ui-state-hover">Ação principal</button><span>Hover</span></div>
+              <div><button type="button" class="ui-state-button ui-state-focus">Ação principal</button><span>Foco visível</span></div>
+              <div><button type="button" class="ui-state-button" disabled>Ação principal</button><span>Desabilitado</span></div>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="painel-wcag" aria-labelledby="aba-wcag" tabindex="0" hidden>
+            <h2 id="wcag">WCAG: acessibilidade na web</h2>
+            <p>As Web Content Accessibility Guidelines, do W3C, organizam a acessibilidade em quatro princípios, conhecidos como POUR:</p>
+            <div class="cards">
+              <article class="card"><h3>Perceptível</h3><p>A informação pode ser percebida: texto alternativo em imagens, bom contraste.</p></article>
+              <article class="card"><h3>Operável</h3><p>Dá para usar só com teclado, com foco visível e sem pressa excessiva.</p></article>
+              <article class="card"><h3>Compreensível</h3><p>Textos claros, navegação previsível, erros explicados.</p></article>
+              <article class="card"><h3>Robusto</h3><p>Funciona com leitores de tela e tecnologias assistivas (HTML semântico, ARIA).</p></article>
+            </div>
+            <p>Os níveis de conformidade são A, AA e AAA. Este site busca o nível AA: contraste mínimo de 4,5:1 para texto normal e 3:1 para texto grande e componentes de interface.</p>
+            <section class="audit-checklist" aria-labelledby="titulo-auditoria">
+              <div class="audit-heading"><div><span class="eyebrow">REVISÃO MANUAL</span><h3 id="titulo-auditoria">Checklist de auditoria WCAG</h3></div><button class="search-clear" type="button" id="limpar-auditoria">Limpar marcações</button></div>
+              <p>Marque os critérios que já foram conferidos nesta tela.</p>
+              <div class="audit-progress-copy" id="auditoria-resumo" role="status" aria-live="polite">0 de 8 itens conferidos</div>
+              <div class="audit-progress-track" role="progressbar" aria-label="Progresso da auditoria WCAG" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" aria-valuetext="0 de 8 itens conferidos"><span id="auditoria-progresso"></span></div>
+              <fieldset class="audit-items"><legend>Critérios para conferir</legend>
+                <label><input type="checkbox" data-auditoria="0"> Imagens informativas têm alternativa textual equivalente (1.1.1).</label>
+                <label><input type="checkbox" data-auditoria="1"> Estrutura e relações podem ser compreendidas sem depender apenas do visual (1.3.1).</label>
+                <label><input type="checkbox" data-auditoria="2"> A cor não é o único meio de transmitir informação (1.4.1).</label>
+                <label><input type="checkbox" data-auditoria="3"> Texto normal e grande atingem os limiares de contraste AA (1.4.3).</label>
+                <label><input type="checkbox" data-auditoria="4"> O conteúdo reflowa sem perda em largura equivalente a 320 CSS px (1.4.10).</label>
+                <label><input type="checkbox" data-auditoria="5"> Toda ação pode ser executada pelo teclado (2.1.1).</label>
+                <label><input type="checkbox" data-auditoria="6"> O foco do teclado é visível e não fica encoberto (2.4.7 e 2.4.11).</label>
+                <label><input type="checkbox" data-auditoria="7"> Campos têm rótulos e erros com instruções úteis (3.3.2 e 3.3.3).</label>
+              </fieldset>
+            </section>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="painel-cores" aria-labelledby="aba-cores" tabindex="0" hidden>
+            <h2>Psicologia das cores</h2>
+            <div class="cards">
+              <article class="card"><h3>Azul</h3><p>Costuma comunicar estabilidade e confiança, conforme contexto e repertório do público.</p><p><strong>Onde usar:</strong> ações principais e links persistentes.</p><p><strong>Quando evitar:</strong> como único sinal de estado ou em grandes áreas sem verificar contraste e hierarquia.</p></article>
+              <article class="card"><h3>Terracota e âmbar</h3><p>Chamam atenção e podem indicar ênfase ou estado que requer cuidado.</p><p><strong>Onde usar:</strong> avisos breves, destaques editoriais e chamadas secundárias.</p><p><strong>Quando evitar:</strong> em parágrafos longos ou sem texto que explique a urgência.</p></article>
+              <article class="card"><h3>Verde</h3><p>É frequentemente associado a confirmação, avanço ou resultado positivo.</p><p><strong>Onde usar:</strong> confirmação de tarefa acompanhada por rótulo e ícone.</p><p><strong>Quando evitar:</strong> como única diferença entre sucesso e erro; considere daltonismo e contexto cultural.</p></article>
+              <article class="card"><h3>Neutros</h3><p>Organizam superfícies, criam respiro e deixam o conteúdo em primeiro plano.</p><p><strong>Onde usar:</strong> fundos, divisões e informações auxiliares com contraste verificado.</p><p><strong>Quando evitar:</strong> tons próximos para separar controles que precisam ser identificados.</p></article>
+            </div>
+            <p>Cor nunca deve ser o único meio de informar algo (WCAG 1.4.1): estados e alertas também precisam de texto.</p>
+            <section class="contrast-tool" aria-labelledby="titulo-contraste">
+              <span class="eyebrow">FERRAMENTA INTERATIVA</span><h3 id="titulo-contraste">Testador de Contraste ao Vivo</h3>
+              <p>Escolha as cores e acompanhe a razão de contraste segundo os critérios WCAG.</p>
+              <div class="contrast-controls">
+                <div class="color-control"><label for="cor-texto">Cor do texto</label><input id="cor-texto" type="color" value="#141413" aria-label="Selecionar cor do texto"></div>
+                <div class="color-control"><label for="cor-fundo">Cor de fundo</label><input id="cor-fundo" type="color" value="#ffffff" aria-label="Selecionar cor de fundo"></div>
+              </div>
+              <div class="preset-row" aria-label="Paletas rápidas">
+                <button class="preset" type="button" style="background:#141413" aria-label="Texto carvão" data-color-preset="#141413" data-target="text"></button>
+                <button class="preset" type="button" style="background:#1b43d6" aria-label="Texto azul editorial" data-color-preset="#1b43d6" data-target="text"></button>
+                <button class="preset" type="button" style="background:#c2410c" aria-label="Texto terracota" data-color-preset="#c2410c" data-target="text"></button>
+                <button class="preset" type="button" style="background:#ffffff" aria-label="Fundo branco" data-color-preset="#ffffff" data-target="background"></button>
+                <button class="preset" type="button" style="background:#f6f4ef" aria-label="Fundo papel" data-color-preset="#f6f4ef" data-target="background"></button>
+                <button class="preset" type="button" style="background:#0e1013" aria-label="Fundo obsidiana" data-color-preset="#0e1013" data-target="background"></button>
+              </div>
+              <div class="contrast-readout"><strong id="ratio-contraste" aria-live="polite">—</strong><span>razão de contraste</span></div>
+              <div class="pass-list" aria-label="Resultados WCAG">
+                <div class="pass-badge" id="aa-normal"><strong>AA · texto normal</strong><span></span><small>4,5:1</small></div>
+                <div class="pass-badge" id="aa-grande"><strong>AA · texto grande</strong><span></span><small>3:1</small></div>
+                <div class="pass-badge" id="aaa-normal"><strong>AAA · texto normal</strong><span></span><small>7:1</small></div>
+              </div>
+              <p class="contrast-sample" id="amostra-contraste">Exemplo de texto para avaliar a legibilidade nesta combinação.</p>
+            </section>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="painel-glossario" aria-labelledby="aba-glossario" tabindex="0" hidden>
+            <h2 id="glossario">Glossário com busca</h2>
+            <p>24 termos de UX, UI, acessibilidade e pesquisa com exemplos de aplicação.</p>
+            <div class="glossary-filters" role="group" aria-label="Filtrar termos por categoria">
+              <button type="button" class="glossary-filter" data-glossario-filtro="todas" aria-pressed="true">Todas</button>
+              <button type="button" class="glossary-filter" data-glossario-filtro="UX" aria-pressed="false">UX</button>
+              <button type="button" class="glossary-filter" data-glossario-filtro="UI" aria-pressed="false">UI</button>
+              <button type="button" class="glossary-filter" data-glossario-filtro="Acessibilidade" aria-pressed="false">Acessibilidade</button>
+              <button type="button" class="glossary-filter" data-glossario-filtro="Pesquisa" aria-pressed="false">Pesquisa</button>
+            </div>
+            <div class="search-box" role="search">
+              <label class="search-wrap"><span class="sr-only">Buscar no glossário</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" id="busca-glossario" placeholder="Ex.: contraste, persona, UX..." autocomplete="off"></label>
+              <button class="search-clear" type="button" id="limpar-glossario">Limpar busca</button>
+            </div>
+            <p class="result-count" id="contador-glossario" role="status" aria-live="polite"></p>
+            <div class="cards" id="lista-glossario"></div>
+          </div>
+
+          <div class="tab-panel quiz-panel" role="tabpanel" id="painel-quiz" aria-labelledby="aba-quiz" tabindex="0" hidden>
+            <span class="eyebrow">PRÁTICA · BANCO DE 18 CENÁRIOS</span>
+            <h2 id="quiz">Quiz de diagnóstico</h2>
+            <p>Monte uma rodada por tema e quantidade. Cada resposta inclui uma explicação técnica para apoiar sua revisão.</p>
+            <div class="quiz-app" id="quiz-app">
+              <div class="quiz-config" id="quiz-config">
+                <div class="quiz-config-grid">
+                  <div><label for="quiz-tema">Tema</label><select id="quiz-tema" aria-describedby="quiz-config-hint"><option value="todos">Todos os temas</option><option value="heuristicas">Heurísticas de Nielsen</option><option value="wcag">WCAG e Acessibilidade</option><option value="ux-ui-cores">UX, UI e Cores</option></select></div>
+                  <div><label for="quiz-quantidade">Quantidade de perguntas</label><select id="quiz-quantidade" aria-describedby="quiz-config-hint"><option value="5">5 perguntas (Rápido)</option><option value="10">10 perguntas (Completo)</option><option value="todas">Todas do tema</option></select></div>
+                </div>
+                <p id="quiz-config-hint" class="hint">A seleção “Todas do tema” carrega os 18 cenários quando todos os temas estão escolhidos.</p>
+                <button type="button" class="btn" id="iniciar-quiz">Começar quiz</button>
+              </div>
+              <div id="quiz-game" hidden>
+                <div class="quiz-progress">
+                  <div class="quiz-progress-labels"><p id="quiz-progress-label">Pergunta 1 de 5</p><p id="quiz-score" role="status" aria-live="polite">Pontuação: 0 de 5</p></div>
+                  <div class="quiz-progress-track" role="progressbar" aria-label="Progresso do quiz" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-valuetext="0 de 5 perguntas respondidas"><span id="quiz-progress-fill"></span></div>
+                </div>
+                <div id="quiz-content"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <section>
+          <h2>UX Lab</h2>
+          <p>Site educativo sobre UX/UI, heurísticas de Nielsen e acessibilidade (WCAG), criado para a disciplina de Desenvolvimento de Interfaces.</p>
+        </section>
+        <section>
+          <h2>Navegação</h2>
+          <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="heuristicas.html">Heurísticas</a></li>
+            <li><a href="pesquisa.html">Pesquisa</a></li>
+            <li><a href="contato.html">Contato</a></li>
+            <li><a href="login.html">Login</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Links</h2>
+          <ul>
+            <li><a href="https://github.com/mourazks" target="_blank" rel="noopener">GitHub @mourazks</a></li>
+            <li><a href="https://mourazks.github.io/portfolioHUB" target="_blank" rel="noopener">Portfólio de Arthur Moura Campos</a></li>
+            <li><a href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener">WCAG (W3C)</a></li>
+            <li><a href="https://www.nngroup.com/articles/ten-usability-heuristics/" target="_blank" rel="noopener">Heurísticas de Nielsen</a></li>
+          </ul>
+        </section>
+      </div>
+      <p class="footer-bottom">© <span id="ano">2026</span> UX Lab · Arthur Moura Campos · RA 22602304 · UniCEUB</p>
+    </div>
+  </footer>
+
+  <script src="js/dados.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
